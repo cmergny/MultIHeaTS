@@ -1,14 +1,15 @@
 ### IMPORTS
 
+import datetime
+from pathlib import Path
+
+import matplotlib.pyplot as plt
 import numpy as np
 from tqdm import tqdm
-import matplotlib.pyplot as plt
-import datetime
 
 import multiheats as mheats
-import multiheats.visualise as vis
 import multiheats.constants as cst
-
+import multiheats.visualise as vis
 
 # PARAMETERS
 
@@ -23,7 +24,7 @@ heliorb_per = 11.8618 * cst.YEAR  # Heliocentric orbit
 alb = 0.5
 lat = 10
 lon = 20
-ephfilepath = "../ephemerides/eph_503_2012-11-13_2025-11-13.fits"
+ephfilepath = Path("./ephemerides/eph_503_2012-11-13_2025-11-13.fits")
 # ephfilepath = None
 
 # SPACE
@@ -47,7 +48,6 @@ def find_idx_period(times_utc, heliorb_per):
 ### MAIN
 
 if __name__ == "__main__":
-
     # Create Monolayer Material
     prof = mheats.create_profiles.Profile(nx, eps, xmin, xmax, power=xpower)
     prof.cond = cond
@@ -56,7 +56,9 @@ if __name__ == "__main__":
     prof.monolayer_prof(cond, rho, cp)
 
     # Retrieve solar flux
-    eph = mheats.query_spice.get_ephemerides(target, start, stop, dt, ephfilepath)  # Ephemerides
+    eph = mheats.query_spice.get_ephemerides(
+        target, start, stop, dt, ephfilepath
+    )  # Ephemerides
     slr_fluxs = mheats.query_spice.retrieve_slr_fluxs(alb, lat, lon, eph)
     distances = eph["r"]
     nt = slr_fluxs.size
@@ -78,7 +80,7 @@ if __name__ == "__main__":
     )
     itper = find_idx_period(times_utc, heliorb_per)
     for iorb in range(norbs):
-        print(f"Searching for equilibrium {iorb+1}/{norbs} orbit...")
+        print(f"Searching for equilibrium {iorb + 1}/{norbs} orbit...")
         for it in range(itper):
             solver.temp = solver.implicit_scheme(dt, slr_fluxs[it])
             solver.need_update = False

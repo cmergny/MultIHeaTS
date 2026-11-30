@@ -2,6 +2,7 @@
 File that stores all constants of the code.
 Do not modify unless absolutely sure of what you are doing.
 """
+
 # ASTRONOMIC
 UA = 149.597e9  # m
 SOLAR_CST = 1.361e3  # W/m^2
@@ -21,7 +22,7 @@ MOL_WATER = 18e-3  # Molar mass of water kg.mol-1
 
 # NAIF
 
-NAIF_DIC = {
+NAIF_DIC: dict[str, int] = {
     "Mercury": 199,
     "Venus": 299,
     "Earth": 399,
@@ -150,6 +151,5 @@ NAIF_DIC = {
     "Portia": 712,
     "Rosalind": 713,
     "Belinda": 714,
-    "Puck": 715
+    "Puck": 715,
 }
-

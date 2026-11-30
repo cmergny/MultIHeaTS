@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.animation import FuncAnimation
 
 
@@ -15,12 +16,12 @@ def use_latex():
         "xtick.labelsize": 11,
         "ytick.labelsize": 11,
     }
-    plt.rcParams.update(tex_fonts)
+    plt.rcParams.update(tex_fonts)  # ty: ignore[no-matching-overload]
 
 
 def plot_multi_temp(spaces, temps, n_curves=10, log=False):
     """Plot multiple temperature profiles chosen evenly among all times."""
-    fig, ax = plt.subplots()
+    _, ax = plt.subplots()
     nt = temps.shape[0]
     for it in range(0, nt, nt // n_curves):
         ax.plot(spaces, temps[it], label=f"it = {it}")
@@ -35,14 +36,13 @@ def plot_multi_temp(spaces, temps, n_curves=10, log=False):
 
 def plot_temp(spaces, temps, it, interf=0, log=False):
     """Plot one temperature profile at one time."""
-    mean_temp = temps[it].mean()
-    fig, ax = plt.subplots()
+    _, ax = plt.subplots()
     ax.axvline(x=interf, alpha=0.2, linestyle="-", color="black", label="Interface")
     ax.plot(spaces, temps[it], linestyle="-", marker=".")
     ax.set_xlabel("Depth (m)")
     ax.set_ylabel("Temperature (K)")
-    #ax.set_ylim(temps.min(), temps.max())
-    #ax.set_xlim(0, spaces.max())
+    # ax.set_ylim(temps.min(), temps.max())
+    # ax.set_xlim(0, spaces.max())
     if log:
         ax.set_xscale("log")
     plt.title("Bilayer temperature profile snapshot")
@@ -50,7 +50,15 @@ def plot_temp(spaces, temps, it, interf=0, log=False):
     # plt.show()
 
 
-def animate_function(spaces, temps, interf=0, step=1, frames=None, save=False, xscale="log"):
+def animate_function(
+    spaces: np.ndarray[tuple[int], np.dtype[np.float64]],
+    temps: np.ndarray[tuple[int, int], np.dtype[np.float64]],
+    interf: float = 0,
+    step: int = 1,
+    frames: int | None = None,
+    save: bool = False,
+    xscale: str = "log",
+):
     """Plot an animation of the temperature with time"""
     frames = temps.shape[0] // step if frames is None else frames
     fig, ax = plt.subplots()
@@ -64,20 +72,24 @@ def animate_function(spaces, temps, interf=0, step=1, frames=None, save=False, x
 
     ax.set_ylabel("Temperature (K)")
     ax.set_xlabel("Depth (m)")
-    ax.set_ylim(temps.min(), temps.max())
-    ax.set_xlim([spaces[1], spaces.max()])
+    ax.set_ylim(np.min(temps), np.max(temps))
+    ax.set_xlim((float(spaces[1]), np.max(spaces)))
     ax.set_xscale(xscale)
     anim = FuncAnimation(fig, animate, frames=frames, interval=50, repeat=False)
     plt.title("Temperature Evolution")
     plt.legend()
 
     if save:
-        progress_callback = lambda i, n: print(f"Saving frame {i} of {n}")
-        anim.save("../../figures/temp_evo.mp4", progress_callback=progress_callback)
+        anim.save(
+            "../../figures/temp_evo.mp4",
+            progress_callback=lambda i, n: print(f"Saving frame {i} of {n}"),
+        )
     return anim
 
 
-def beautiful_animate_function(spaces, temps, interf=0, step=1, frames=None, save=False):
+def beautiful_animate_function(
+    spaces, temps, interf=0, step=1, frames=None, save=False
+):
     """Plot an animation of the temperature with time"""
     frames = temps.shape[0] // step if frames is None else frames
     fig, ax = plt.subplots(figsize=(5, 4.5))
@@ -107,11 +119,10 @@ def beautiful_animate_function(spaces, temps, interf=0, step=1, frames=None, sav
     plt.title("Temperature Evolution", color=color)
 
     if save:
-        progress_callback = lambda i, n: print(f"Saving frame {i} of {n}")
         anim.save(
             "../../figures/temp_evo.gif",
             dpi=100,
             savefig_kwargs={"transparent": True, "facecolor": "#333238"},
-            progress_callback=progress_callback,
+            progress_callback=lambda i, n: print(f"Saving frame {i} of {n}"),
         )
     return anim

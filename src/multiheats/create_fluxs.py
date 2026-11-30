@@ -1,8 +1,16 @@
 import numpy as np
+
 import multiheats.constants as cst
 
 
-def guess_ini_temp(heliorb_per, dt, distance, diurn_per, alb, eps):
+def guess_ini_temp(
+    heliorb_per: float,
+    dt: float,
+    distance: float,
+    diurn_per: float,
+    alb: float,
+    eps: float,
+) -> float:
     """
     Compute Equilibrium Temperature after a given period
     of time and a timestep. Based on the equilibrium of
@@ -37,6 +45,5 @@ def fake_slr_flux(alb, times, distance, diurn_per):
         / (distance / cst.UA) ** 2
         * np.cos(2 * np.pi * times / diurn_per + np.pi)
     )
-    if solar_flux > 0:
-        solar_flux = 0
+    solar_flux = min(solar_flux, 0)
     return -solar_flux  # negative sign

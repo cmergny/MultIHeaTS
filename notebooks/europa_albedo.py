@@ -1,5 +1,5 @@
 """
-If using this code for your own research, 
+If using this code for your own research,
 please cite Mergny and Schmidt, 2024, MultIHeaTS
 or contact author at cyril.mergny@universite-paris-saclay.fr
 """

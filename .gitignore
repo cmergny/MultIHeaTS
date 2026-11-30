@@ -168,3 +168,5 @@ dmypy.json
 # Cython debug symbols
 cython_debug/
 
+# VSCode settings
+.vscode/settings.json
