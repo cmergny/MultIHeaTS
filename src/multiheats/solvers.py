@@ -31,7 +31,7 @@ class ImplicitSolver:
 
     def implicit_scheme(self, dt, solar_flux):
         """
-        Solves the discretized heat equation implicitely
+        Solves the discretized heat equation implicitly
         with Euler Backward Scheme.
         Input: prev_temp at time it-1
         Returns: new_temp at time it np.array with shape=(nx)
@@ -40,8 +40,7 @@ class ImplicitSolver:
         rcoef = dt / self.rho / self.cp
 
         if self.need_update:
-            self.matrix = self.update_matrix(
-                self.nx, self.cond, self.dx, rcoef)
+            self.matrix = self.update_matrix(self.nx, self.cond, self.dx, rcoef)
 
         # Set BC
         source = self.temp + rcoef * self.qheat
@@ -131,8 +130,7 @@ class ImplicitSolver:
         )
         # an
         matrix[2, :-2] = (
-            -rcoef[1:-1] / dx[:-1] *
-            (-dkn / 2 + 2 * cond[1:-1] / (dx[1:] + dx[:-1]))
+            -rcoef[1:-1] / dx[:-1] * (-dkn / 2 + 2 * cond[1:-1] / (dx[1:] + dx[:-1]))
         )
         # bn
         matrix[1, 1:-1] = 1 - rcoef[1:-1] / (dx[1:] * dx[:-1]) * (
@@ -140,7 +138,6 @@ class ImplicitSolver:
         )
         # cn
         matrix[0, 2:] = (
-            -rcoef[1:-1] / dx[1:] *
-            (dkn / 2 + 2 * cond[1:-1] / (dx[1:] + dx[:-1]))
+            -rcoef[1:-1] / dx[1:] * (dkn / 2 + 2 * cond[1:-1] / (dx[1:] + dx[:-1]))
         )
         return matrix

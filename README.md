@@ -53,7 +53,7 @@ poetry install --with dev
 # How to use
 
 Make sure to activate the python environment before executing anything.
-An example script is available to see what the algorithm ouptut for a pre-defined profile:
+An example script is available to see what the algorithm output for a pre-defined profile:
 
 ```bash
 cd path_to_multiheats/examples/
@@ -96,7 +96,7 @@ rho_bot = rho_top / 2
 The solver is meant to be working for any type of multi-layered surfaces.
 The surface material property profiles may be changed directly inside the _create_profile.py_ python script.
 
-For example to change the values of an homegeneous profile, change the arguments _cond_, _rho_, _cp_ of the method _monolayer_prof()_
+For example to change the values of an homogeneous profile, change the arguments _cond_, _rho_, _cp_ of the method _monolayer_prof()_
 The same can be done for the bilayer profile: change the arguments of the method _bilayer_prof()_.
 For any types of other exotic profiles (3 layers, etc...), feel free to write you own method in _Profile_ class.
 

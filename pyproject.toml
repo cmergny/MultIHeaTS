@@ -2,31 +2,42 @@
 name = "multiheats"
 version = "1.2"
 description = "MultIHeaTS is a Multi-layered Implicit Heat Transfer Solver."
+requires-python = ">3.11,<4"
+authors = [{ name = "Cyril Mergny", email = "cyril.mergny@universite-paris-saclay.fr" }]
+dependencies = [
+  "astropy>=8.0.3",
+  "astroquery>=0.4.11",
+  "matplotlib>=3.11.2",
+  "numpy>=2.4.6",
+  "pandas>=3.1.1",
+  "scipy>=1.17.1",
+  "tqdm>=4.70.1",
+  "xlrd>=2.0.2",
+]
 
-[tool.poetry]
-name = "multiheats"
-version = "1.2"
-description = "MultIHeaTS is a Multi-layered Implicit Heat Transfer Solver."
-authors = ["Cyril Mergny <cyril.mergny@universite-paris-saclay.fr>"]
+[dependency-groups]
+dev = [
+  "ipykernel>=7.4.0",
+  "line-profiler>=5.1.0",
+  "prek>=0.5.12",
+  "pytest>=9.2.0",
+  "pytest-cov>=7.1.0",
+  "pytest-xdist>=3.8.0",
+  "ruff>=0.17.6",
+  "tombi>=1.11.3",
+  "ty>=0.0.112",
+]
 
 [build-system]
 requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
-[tool.poetry.dependencies]
-python = ">3.9"
-numpy = "*"
-matplotlib = "*"
-scipy = "*"
-pandas = "*"
-tqdm = "*"
-xlrd = "*"
-astropy = "*"
-astroquery = "*"
+[tool.ty.src]
+include = ["src", "tests"]
+exclude = [".venv"]
 
-[tool.poetry.group.dev.dependencies]
-pytest = "*"
-ipython = "*"
-jupyter = "*"
-line_profiler = "*"
+[tool.ty.environment]
+python = ".venv"
 
+[tool.uv]
+default-groups = "all"

@@ -1,8 +1,9 @@
-import numpy as np
+import time
+
 import matplotlib.pyplot as plt
+import numpy as np
 from scipy.io import readsav
 from tqdm import tqdm
-import time
 
 import multiheats.constants as cst
 from multiheats.solvers import ImplicitSolver
@@ -34,7 +35,7 @@ class SpencerModel:
 
 class FakeProfile:
     """
-    Fake profile to run the comparaison between Implicit Solver and Spencer Model.
+    Fake profile to run the comparison between Implicit Solver and Spencer Model.
     """
 
     def __init__(self) -> None:
@@ -86,7 +87,7 @@ def bilayer(x, start, end, inter):
 
 
 def plot_error(err, spaces):
-    """Unsused"""
+    """Unused"""
     chosen_curves = [3, 100, 423, 34897]
     fig, ax = plt.subplots()
     for it in chosen_curves:
@@ -100,7 +101,7 @@ def plot_error(err, spaces):
 
 
 def compare_plots(spencer, temps, prof):
-    """Unsused"""
+    """Unused"""
     # chosen_curves = [0, 434, 1288, 3488, -10]
     chosen_curves = [10]
     fig, ax = plt.subplots()

@@ -2,7 +2,7 @@
 import numpy as np
 
 
-def get_cond_bulk(temp):
+def get_cond_bulk(temp: float) -> float:
     """
     Conductivity of bulk ice with temperature, Ferrari et al 2016
     Temperature must be negative.
@@ -10,7 +10,7 @@ def get_cond_bulk(temp):
     return 567 / temp
 
 
-def get_cond_porous(rg, rb, phi, cond_bulk):
+def get_cond_porous(rg: float, rb: float, phi: float, cond_bulk: float) -> float:
     """
     Gundlach2011b, from Chan Tien 1973, only valid when rb<<rg?
     Using Eq 12 where the division by rg comes from Eps*rg in Eq.18
@@ -23,7 +23,7 @@ def get_cond_porous(rg, rb, phi, cond_bulk):
     return cond_bulk * epsilon_r * rb / rg
 
 
-def old_get_cond(rg, rb, phi, cond_bulk):
+def old_get_cond(rg: float, rb: float, phi: float, cond_bulk: float) -> float:
     """
     Conductivity of porous ice (Mergny2024, LunaIcy).
     rb must be < to rg.
@@ -31,7 +31,7 @@ def old_get_cond(rg, rb, phi, cond_bulk):
     return cond_bulk * (1 - phi) * rb / rg
 
 
-def thermal_skin(cond, rho, cp, period):
+def thermal_skin(cond: float, rho: float, cp: float, period: float) -> float:
     """delta = (2*alpha/omega)**1/2"""
     omega = 2 * np.pi / period
     alpha = cond / rho / cp

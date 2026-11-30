@@ -2,6 +2,7 @@
 File that stores all constants of the code.
 Do not modify unless absolutely sure of what you are doing.
 """
+
 # ASTRONOMIC
 UA = 149.597e9  # m
 SOLAR_CST = 1.361e3  # W/m^2
@@ -150,6 +151,5 @@ NAIF_DIC = {
     "Portia": 712,
     "Rosalind": 713,
     "Belinda": 714,
-    "Puck": 715
+    "Puck": 715,
 }
-
