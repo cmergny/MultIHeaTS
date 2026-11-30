@@ -22,7 +22,7 @@ MOL_WATER = 18e-3  # Molar mass of water kg.mol-1
 
 # NAIF
 
-NAIF_DIC = {
+NAIF_DIC: dict[str, int] = {
     "Mercury": 199,
     "Venus": 299,
     "Earth": 399,

@@ -28,15 +28,20 @@ class Profile:
         Initialize profile
         lat/long only necessary when importing data
         """
-        self.nx = nx  # Nbr of grid points
-        self.eps = eps  # Emissivity
+        self.nx: int = nx  # Nbr of grid points
+        self.eps: float = eps  # Emissivity
         # Optional
-        self.qheat = np.full(self.nx, 0)  # Heat source terms
-        self.long = long  # Longitude
+        self.qheat: np.ndarray[tuple[int], np.dtype[np.float64]] = np.full(
+            self.nx, 0, dtype=np.float64
+        )  # Heat source terms
+        self.long: float | None = long  # Longitude
         # Even or Uneven depths array
         self.spaces: np.ndarray[tuple[int], np.dtype[np.float64]] = np.linspace(
             xmin, xmax ** (1 / power), self.nx, dtype=np.float64
         ) ** (power)
+
+        # Not initialized
+        self.temp: np.ndarray[tuple[int], np.dtype[np.float64]] | None = None
 
     def monolayer_prof(self, cond: float, rho: float, cp: float):
         """
@@ -46,9 +51,15 @@ class Profile:
             rho - Density (kg,m-3)
             cp - Heat capacity (J.kg-1.K-1)
         """
-        self.cond = np.full(self.nx, cond)
-        self.rho = np.full(self.nx, rho)
-        self.cp = np.full(self.nx, cp)
+        self.cond: np.ndarray[tuple[int], np.dtype[np.float64]] = np.full(
+            self.nx, cond, dtype=np.float64
+        )
+        self.rho: np.ndarray[tuple[int], np.dtype[np.float64]] = np.full(
+            self.nx, rho, dtype=np.float64
+        )
+        self.cp: np.ndarray[tuple[int], np.dtype[np.float64]] = np.full(
+            self.nx, cp, dtype=np.float64
+        )
         self.interf = 0
 
     def bilayer_prof(
