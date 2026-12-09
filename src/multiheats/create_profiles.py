@@ -14,21 +14,36 @@ class Profile:
 
     """
 
-    def __init__(self, nx, eps, xmin, xmax, power=1, lat=None, long=None):
+    def __init__(
+        self,
+        nx: int,
+        eps: float,
+        xmin: float,
+        xmax: float,
+        power: float = 1,
+        lat: float | None = None,
+        long: float | None = None,
+    ):
         """
         Initialize profile
         lat/long only necessary when importing data
         """
-        self.nx = nx  # Nbr of grid points
-        self.eps = eps  # Emissivity
+        self.nx: int = nx  # Nbr of grid points
+        self.eps: float = eps  # Emissivity
         # Optional
-        self.qheat = np.full(self.nx, 0)  # Heat source terms
-        self.long = long  # Longitude
+        self.qheat: np.ndarray[tuple[int], np.dtype[np.float64]] = np.full(
+            self.nx, 0, dtype=np.float64
+        )  # Heat source terms
+        self.long: float | None = long  # Longitude
         # Even or Uneven depths array
-        self.spaces = np.linspace(
-            xmin, xmax ** (1 / power), self.nx) ** (power)
+        self.spaces: np.ndarray[tuple[int], np.dtype[np.float64]] = np.linspace(
+            xmin, xmax ** (1 / power), self.nx, dtype=np.float64
+        ) ** (power)
 
-    def monolayer_prof(self, cond, rho, cp):
+        # Not initialized
+        self.temp: np.ndarray[tuple[int], np.dtype[np.float64]] | None = None
+
+    def monolayer_prof(self, cond: float, rho: float, cp: float):
         """
         Generate an monolayered surface profile.
         PARAMS:
@@ -36,21 +51,27 @@ class Profile:
             rho - Density (kg,m-3)
             cp - Heat capacity (J.kg-1.K-1)
         """
-        self.cond = np.full(self.nx, cond)
-        self.rho = np.full(self.nx, rho)
-        self.cp = np.full(self.nx, cp)
+        self.cond: np.ndarray[tuple[int], np.dtype[np.float64]] = np.full(
+            self.nx, cond, dtype=np.float64
+        )
+        self.rho: np.ndarray[tuple[int], np.dtype[np.float64]] = np.full(
+            self.nx, rho, dtype=np.float64
+        )
+        self.cp: np.ndarray[tuple[int], np.dtype[np.float64]] = np.full(
+            self.nx, cp, dtype=np.float64
+        )
         self.interf = 0
 
     def bilayer_prof(
         self,
-        cond_top,
-        rho_top,
-        cp_top,
-        cond_bot,
-        rho_bot,
-        cp_bot,
-        interface,
-        transition=2e-3,
+        cond_top: float,
+        rho_top: float,
+        cp_top: float,
+        cond_bot: float,
+        rho_bot: float,
+        cp_bot: float,
+        interface: float,
+        transition: float = 2e-3,
     ):
         """
         Generate an bilayered surface profile.
@@ -58,23 +79,21 @@ class Profile:
             interface - in meters, controls the thickness of the top layer. (must be > xf)
             transition - thickness of the smooth transition between the top and bottom layer.
         """
-        self.cond = bilayer(self.spaces, cond_top,
-                            cond_bot, interface, transition)
-        self.rho = bilayer(self.spaces, rho_top, rho_bot,
-                           interface, transition)
+        self.cond = bilayer(self.spaces, cond_top, cond_bot, interface, transition)
+        self.rho = bilayer(self.spaces, rho_top, rho_bot, interface, transition)
         self.cp = bilayer(self.spaces, cp_top, cp_bot, interface, transition)
         self.interf = interface
 
-    def thermal_skin(self, period):
+    def thermal_skin(self, period: float):
         """delta = (2*alpha/omega)**1/2"""
         omega = 2 * np.pi / period
         alpha = self.cond / self.rho / self.cp
         self.skin = np.sqrt(2 * alpha / omega)
         return self.skin
 
-    def stability_number(self, dt):
+    def stability_number(self, dt: float):
         """Compute r = alpha dt/dx^2"""
-        dx = np.diff(self.spaces).min()
+        dx = np.min(np.diff(self.spaces))
         alpha = np.min(self.cond / self.rho / self.cp)
         return alpha * dt / dx**2
 
@@ -82,7 +101,13 @@ class Profile:
         return np.sqrt(self.cond * self.cp * self.rho)
 
 
-def bilayer(x, start, end, inter, transition=1):
+def bilayer(
+    x: np.ndarray[tuple[int], np.dtype[np.float64]],
+    start: float,
+    end: float,
+    inter: float,
+    transition: float = 1,
+):
     """
     Returns a bilayer profile (array) with a smooth
     transition (tanh) between a 'start' and 'end' values
@@ -91,6 +116,6 @@ def bilayer(x, start, end, inter, transition=1):
         x - array representing the space discretisation.
         transition - in meters, thickness of the transition bw top and bot.
     """
-    xprime = (x - inter) / x.max() * 1 / transition
+    xprime = (x - inter) / np.max(x) * 1 / transition
     res = (start + end) / 2 + (end - start) / 2 * np.tanh(xprime)
     return res

@@ -1,7 +1,6 @@
 import numpy as np
 
 # import matplotlib.pyplot as plt
-
 from multiheats.solvers import ImplicitSolver
 
 # from multiheats.solvers import CrankNicolson
@@ -14,7 +13,7 @@ from multiheats.solvers import ImplicitSolver
 
 class FakeProfile:
     """
-    Fake profile to run the comparaison between Implicit Solver and Analytic solution.
+    Fake profile to run the comparison between Implicit Solver and Analytic solution.
     """
 
     def __init__(self, nx) -> None:

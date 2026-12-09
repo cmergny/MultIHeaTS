@@ -1,13 +1,12 @@
 ### IMPORTS
 
+import matplotlib.pyplot as plt
 import numpy as np
 from tqdm import tqdm
-import matplotlib.pyplot as plt
 
 import multiheats as mheats
-import multiheats.visualise as vis
 import multiheats.constants as cst
-
+import multiheats.visualise as vis
 
 # PARAMETERS
 
@@ -17,7 +16,7 @@ distance = 9.51 * cst.UA  # Distance to sun (m)
 diurn_per = 79.3 * cst.EARTH_DAY  # Diurnal period (s)
 
 alb = 0.2  # Albedo
-nx = 100  # Grid points
+nx: int = 100  # Grid points
 xmin, xmax = 0, 2  # depth limits (m)
 
 # TOP
@@ -33,7 +32,6 @@ cp_bot = cp_top / 2
 ### MAIN
 
 if __name__ == "__main__":
-
     prof = mheats.create_profiles.Profile(nx, eps, xmin, xmax, power=3)
     # Ini with cond_top just to get interf
     prof.cond = cond_top
@@ -52,7 +50,9 @@ if __name__ == "__main__":
     dt = np.diff(times).mean()
 
     # Guess Eq. Temp
-    temp_eq = mheats.create_fluxs.guess_ini_temp(diurn_per, dt, distance, diurn_per, alb, eps)
+    temp_eq = mheats.create_fluxs.guess_ini_temp(
+        diurn_per, dt, distance, diurn_per, alb, eps
+    )
     # Set Initial Temp
     prof.temp = np.full(prof.nx, temp_eq)
     temps = np.zeros((nt, prof.nx))
@@ -62,7 +62,9 @@ if __name__ == "__main__":
     print("Computing temperature evolution...")
     for it in tqdm(range(times.size)):
         temps[it] = prof.temp
-        slr_flux = mheats.create_fluxs.fake_slr_flux(alb, times[it], distance, diurn_per)
+        slr_flux = mheats.create_fluxs.fake_slr_flux(
+            alb, times[it], distance, diurn_per
+        )
         solver.temp = solver.implicit_scheme(dt, slr_flux)
         prof.temp = solver.temp
         solver.need_update = False
