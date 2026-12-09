@@ -32,22 +32,25 @@ Additional figures may be found in the _examples_ directory.
 
 - python
 - git
+- uv
 
 ## Installation
 
 Copy the project locally using git clone:
 
 ```bash
+# Using SSH
 git clone git@github.com:cmergny/MultIHeaTS.git
+
+# Using HTTPS
+git clone https://github.com/cmergny/MultIHeaTS.git
 ```
 
-then cd to the path of the repositery on you computer and create a python virtual environment. Feel free to use venv, conda or pyenv. I suggest going for pyenv with python 3.12.
-
-Place yourself at the root of the directory and to install the multiheats package you just need to type:
+Then, you'll need to go into the freshly clones repository and create a local Python environment `.venv` using uv.
 
 ```bash
-pip install poetry --upgrade pip
-poetry install --with dev
+cd MultIHeaTS
+uv sync --no-dev
 ```
 
 # How to use
@@ -56,20 +59,24 @@ Make sure to activate the python environment before executing anything.
 An example script is available to see what the algorithm output for a pre-defined profile:
 
 ```bash
+# With Python's venv (activated)
 cd path_to_multiheats/examples/
 python example_1.py
+
+# With uv
+uv run multiheats/examples/example_1.py
 ```
 
 After iterating over all timestep the script should output a matplotlib figure and an animation.
 
 # Configuration
 
-I suggest first copying the example_1.py file to use it as a template.
+I suggest first copying the `example_1.py` file to use it as a template.
 Personal modifications can be written directly in the python code of this file.
 
 ### Changing the Simulation Parameters
 
-The albedo, emissivity of the surface, depth array, etc... can be modified as shown in the examples/example_1.py file.
+The albedo, emissivity of the surface, depth array, etc... can be modified as shown in the `examples/example_1.py` file.
 
 ```python
 # PARAMETERS
@@ -96,9 +103,9 @@ rho_bot = rho_top / 2
 The solver is meant to be working for any type of multi-layered surfaces.
 The surface material property profiles may be changed directly inside the _create_profile.py_ python script.
 
-For example to change the values of an homogeneous profile, change the arguments _cond_, _rho_, _cp_ of the method _monolayer_prof()_
-The same can be done for the bilayer profile: change the arguments of the method _bilayer_prof()_.
-For any types of other exotic profiles (3 layers, etc...), feel free to write you own method in _Profile_ class.
+For example to change the values of an homogeneous profile, change the arguments `cond`, `rho`, `cp` of the method `monolayer_prof()`
+The same can be done for the bilayer profile: change the arguments of the method `bilayer_prof()`.
+For any types of other exotic profiles (3 layers, etc...), feel free to write you own method in `Profile` class.
 
 ### Changing the Surface Flux
 
@@ -106,7 +113,7 @@ The solar flux can either be imported from data that you own, or created artific
 
 ### Changing the Boundary Conditions
 
-The top and bottom boundary conditions may be change in the _set_flux_BC()_ method of the _solvers.py_ file (see bc_bottom var).
+The top and bottom boundary conditions may be change in the _set_flux_BC()_ method of the `solvers.py` file (see bc_bottom var).
 
 ```python
     def set_flux_BC(self, rcoef, solar_flux):
@@ -125,7 +132,7 @@ The solvers is supposed to work with flux or temperature boundary conditions. Al
 
 ### Changing the Plot
 
-One can modify or write their own functions in the _visualise.py_ module.
+One can modify or write their own functions in the [_visualise.py_](src/multiheats/visualise.py) module. This module uses `matplotlib` for both the plotting and animations.
 
 # Contributing
 
@@ -137,6 +144,30 @@ Contributions are welcome:
 
 Please keep pull requests focused and don't change multiple things at the same
 time.
+
+To setup your dev environment, simply install the project with development dependencies:
+
+```console
+uv sync
+```
+
+Then, you'll need to install the git hooks before modifying the code, using `prek`.
+
+```console
+uv run prek install
+```
+
+Whenever you're about to make a commit, run the following command to make sure your code is compliant to the hooks. If you need to modify the hooks, justify your choice in the message related to the PR.
+
+```console
+uv run prek run --all-files
+```
+
+Make sure all tests are valid before submitting a PR:
+
+```console
+uv run pytest
+```
 
 # Citation
 
